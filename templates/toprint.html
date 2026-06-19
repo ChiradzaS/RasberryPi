@@ -1,0 +1,192 @@
+<html>
+   <body>
+      <form action = "http://localhost:5000/print" method = "post">
+         <p>To Printing:</p>
+         <p><input type = "text" name = "nm" /></p>
+         <p><input type = "submit" value = "submit" /></p>
+      </form>
+   </body>
+</html>
+<style>
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden; /* Removes the scrollbar */
+    }
+    
+
+  </style> 
+
+<!-- <script>
+
+function printSticker(bale, packet) {
+
+   var balesChecked = $('#bales').is(':checked') ? 1 : 0;
+   var packetsChecked = $('#packets').is(':checked') ? 1 : 0;
+
+   if (balesChecked == 1 && bale > 0) {
+    
+       var paperWidth = 250;
+       var paperHeight = 160;
+       var lineHeight = 20; // Height between lines
+
+       for (var i = 0; i < bale; i++) {
+           var canvas = document.createElement('canvas');
+           canvas.width = paperWidth;
+           canvas.height = paperHeight;
+
+           var ctx = canvas.getContext('2d');
+
+           ctx.fillStyle = 'white';
+           ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+           ctx.fillStyle = 'black';
+           ctx.font = 'bold 15px Arial';
+
+           
+      const jobcardProductName = '{{ jobcard.product.0.name }}';
+      const packaging = '{{ unitpack }} ';
+      const userName = '{{ username }}';
+      const material = '{{ materialtype }}';
+   
+      const maxCharsPerLine = 16;
+      let words = jobcardProductName.split(' ');
+      let line = '';
+      let lines = [];
+
+      words.forEach(word => {
+          if ((line + word).length > maxCharsPerLine) {
+              lines.push(line);
+              line = word + ' ';
+          } else {
+              line += word + ' ';
+          }
+      });
+
+      
+      if (line.length > 0) {
+          lines.push(line);
+      }
+
+      
+      lines.forEach((line, i) => {
+        if (i === 0 || i === 1 || i === 2){
+              
+              ctx.font = 'bold 17px Verdana';
+          } else {
+              
+              ctx.font = 'bold 14px Arial';
+          }
+          ctx.fillText(line.trim(), 10 , 25 + i * lineHeight);
+      });
+
+      
+      var currentTime = new Date();
+      var formattedDate = currentTime.toLocaleDateString();
+      var formattedTime = currentTime.toLocaleTimeString();
+
+      
+      ctx.font = 'bold 14px Arial';
+      ctx.fillText('', 10 , 25 + lines.length * 25);
+      ctx.fillText('Packaging : ' + packaging, 10 , 25 + (lines.length + 1) * lineHeight);
+      ctx.fillText('Packer : ' + userName, 10 , 25 + (lines.length + 2) * lineHeight);
+      ctx.fillText('Date : ' + formattedDate , 10, 25 + (lines.length + 3) * lineHeight);
+   
+
+           // Populate the canvas with bale sticker details...
+
+           appendToPrintWindow(canvas);
+       }
+   }
+
+   if (packetsChecked == 1 && packet > 0) {
+       for (var j = 0; j < packet; j++) {
+           var packetCanvas = document.createElement('canvas');
+           packetCanvas.width = paperWidth;
+           packetCanvas.height = paperHeight;
+
+           var packetCtx = packetCanvas.getContext('2d');
+
+           packetCtx.fillStyle = 'white';
+           packetCtx.fillRect(0, 0, packetCanvas.width, packetCanvas.height);
+
+           packetCtx.fillStyle = 'black';
+           packetCtx.font = 'bold 15px Arial';
+
+         const jobcardProductName = '{{ jobcard.product.0.name }}';
+         const packaging = '{{ unittype }} ';
+         const userName = '{{ username }}';
+         const material = '{{ materialtype }}';
+
+         const maxCharsPerLine = 16;
+         let words = jobcardProductName.split(' ');
+         let line = '';
+         let lines = [];
+
+         words.forEach(word => {
+            if ((line + word).length > maxCharsPerLine) {
+               lines.push(line);
+               line = word + ' ';
+            } else {
+               line += word + ' ';
+            }
+         });
+
+
+         if (line.length > 0) {
+            lines.push(line);
+         }
+
+
+         lines.forEach((line, i) => {
+         if (i === 0 || i === 1 || i === 2){
+               
+               ctx.font = 'bold 17px Verdana';
+            } else {
+               
+               ctx.font = 'bold 14px Arial';
+            }
+            ctx.fillText(line.trim(), 10 , 25 + i * lineHeight);
+         });
+
+
+         var currentTime = new Date();
+         var formattedDate = currentTime.toLocaleDateString();
+         var formattedTime = currentTime.toLocaleTimeString();
+
+
+         ctx.font = 'bold 14px Arial';
+         ctx.fillText('', 10 , 25 + lines.length * 25);
+         ctx.fillText('Packaging : ' + packaging, 10 , 25 + (lines.length + 1) * lineHeight);
+         ctx.fillText('Packer : ' + userName, 10 , 25 + (lines.length + 2) * lineHeight);
+         ctx.fillText('Date : ' + formattedDate , 10, 25 + (lines.length + 3) * lineHeight);
+
+
+
+           appendToPrintWindow(packetCanvas);
+       }
+
+   }
+
+   function appendToPrintWindow(canvas) {
+       var printWindow = window.open('', 'Print Window', 'width=400,height=400');
+       printWindow.document.body.appendChild(canvas);
+
+       printWindow.print();
+
+       printWindow.onafterprint = function () {
+           printWindow.close();
+       };
+   }
+
+   if (balesChecked == 0 && packetsChecked == 0) {
+
+       alert('Production Complete');
+
+   }
+
+}
+
+
+</script> -->

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" >
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* This styles the input tab */
+        #myInput {
+            background-color: red; /* Change this to the color you want */
+        }
+    </style>
+     <style>
+
+      html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden; /* Removes the scrollbar */
+      }
+      
+
+    </style> 
+<script>
+  
+        document.addEventListener("DOMContentLoaded", function() {
+
+         //alert('welcome');
+
+      var user = 84;
+
+      
+$.ajax({
+url: "{{ route('srchworkspace') }}",
+type: 'post',
+data: {_token: CSRF_TOKEN, user:user},
+dataType: 'json',
+success: function(response){
+
+ 
+  
+if(response > 0 ){
+
+  //alert('woooooowoowowowowowoowow'+response);
+  document.getElementById("productionId").value = response;
+  var button = document.getElementById("disappear-button");
+  button.style.display = "none"; //
+}
+
+var disabledButton = document.querySelector(".btn-outline-danger[disabled]");
+    if (disabledButton) {
+        var productionItemId = disabledButton.getAttribute("data-value");
+        var state = disabledButton.getAttribute("data-state");
+
+        
+        if (state != 1) {
+           // alert("Disabled button is the one to show - Production ID: " + productionItemId + ", State: " + state);
+            var button1 = document.getElementById("complete");
+            var button2 = document.getElementById("disappear-button");
+            document.getElementById('jobcardId').style.display = 'none';
+            document.getElementById('product').style.display = 'none';
+            document.getElementById('shift').style.display = 'none';
+            document.getElementById('machine').style.display = 'none';
+            button1.style.display = "none";
+            button2.style.display = "none";
+          
+          
+
+            
+           
+        }
+
+}
+
+
+
+
+}
+
+
+});
+
+
+
+
+         var productionId = document.getElementById("productionId").value;
+         //var button = document.getElementById("disappear-button");
+
+         if(productionId  > 0){
+
+          var button = document.getElementById("disappear-button");
+          button.style.display = "none"; //
+
+         }
+
+
+ 
+        });
+    </script>
+<script>
+$(document).ready(function(){
+    $('.js-example-basic-single').select2({
+        theme: "classic"
+    });
+});
+</script>
+
+</head>
+
+<script>
+     document.addEventListener("DOMContentLoaded", function() {
+    const myCombo = document.getElementById("machineryId");
+
+    myCombo.addEventListener("change", function() {
+      const selectedOption = myCombo.options[myCombo.selectedIndex];
+        const selectedText = selectedOption.textContent;
+        const firstWord = selectedText.split(' ')[0];
+        //alert("Selected value: " + firstWord);
+
+        document.getElementById("productionId").value;
+
+        if( firstWord === 'Hover' || firstWord ==='Peforatted' || firstWord ==='Side' || firstWord ==='SO8' || firstWord ==='Carrier' || firstWord ==='Dropsheet' ){
+         // alert('we bagging');
+          document.getElementById("processId").value= 24;
+        }
+
+        else if ( firstWord === 'Extruder'){
+          //alert('we extruding');
+          document.getElementById("processId").value= 23;
+        }
+
+        else if( firstWord === 'Printer'){
+         // alert('the printer is on');
+          document.getElementById("processId").value= 84;
+        }
+
+         //alert('we extruding');
+
+        const now = new Date(); 
+        const hour = now.getHours(); 
+
+      //  alert('we extruding');
+
+        if (hour >= 18 || hour < 6) {
+          document.getElementById("shiftId").value= 30;
+        } else {
+          document.getElementById("shiftId").value= 31;
+        }
+
+    });
+});
+</script>
+
+<script type='text/javascript'>
+var CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content');
+
+   
+
+
+    function myFunction(){
+
+      const myCombo = document.getElementById("machineryId").value;
+
+      if (  myCombo  === '0'){
+        alert('Please select Machine ');
+        return false;
+      }
+
+      var process = document.getElementById("processId").value;
+      //alert('hwhwhhw'+ process );
+
+      var shift = document.getElementById("shiftId").value;
+      //alert('Time'+ shift );
+
+      var machine = document.getElementById("machineryId").value;
+      //alert('Time'+ machine );
+
+      var user = 84;
+
+      
+        $.ajax({
+        url: "{{ route('production') }}",
+        type: 'post',
+        data: {_token: CSRF_TOKEN, shift: shift , machine:machine ,process:process, user:user},
+        dataType: 'json',
+        success: function(response){
+
+         
+          
+
+
+         // alert('woooooowoowowowowowoowow'+response);
+          document.getElementById("productionId").value = response;
+          var button = document.getElementById("disappear-button");
+          button.style.display = "none"; //
+
+         
+        // hiddenTds.forEach(td => {
+        //     if (td.style.display === "none") {
+        //         td.style.display = "block"; // Change to desired display value
+        //     } 
+        // });
+   
+  
+
+        }
+
+
+        });
+
+      
+
+
+      
+
+    
+    }
+
+    </script>
+
+
+    <script type='text/javascript'>
+var CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content');
+
+
+    function Function(){
+
+
+      var value = document.getElementById("qnt").value;
+
+      if (isNaN(value)) {
+    alert("Please enter a number");
+    event.preventDefault(); // Move this line up
+    return false;
+}
+
+var product = document.getElementById("prod").value;
+//alert('Product1'+product);
+if (!product){
+        alert('Please search for product before you add production');
+        event.preventDefault();  
+      }
+  
+var unit = document.getElementById("unit").value;
+//alert('Product2'+ unit );
+
+if (!unit){
+        alert('Please select the unit pack ');
+        event.preventDefault();  
+      }
+      
+var qnt = document.getElementById("qnt").value;
+//alert('Product3'+qnt);
+
+if (!qnt){
+        alert('Please enter the quantity of Packs you made ');
+        event.preventDefault();  
+      }
+var production = document.getElementById("productionId").value;
+//alert('ProductQQQQQQQQQQQQQQQQQQ'+production);
+
+if (!production){
+        alert('Please add choose machine and add  Production ');
+        event.preventDefault(); 
+      }
+
+
+
+
+
+
+}
+
+
+    </script>
+
+    <script type='text/javascript'>
+var CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content');
+
+    
+    function search(){
+
+      var button = document.getElementById('disappear-button');
+
+      if (button.style.display !== 'none') {
+       
+        alert('Please select machine and press th ADD button to proceed');
+        location.reload();
+
+    }
+
+      var productId = document.getElementById("productionId").value;
+
+      var machine = document.getElementById("machineryId").value;
+
+      if ( productId === null ){
+        alert('Please select machine and add to production ');
+        return false;
+      }
+
+      
+
+     
+
+
+         //alert('yeyeyyee'+productId);
+
+    // const myCombo = document.getElementById("machineryId").value;
+    // const shift = document.getElementById("shiftId").value;
+
+    //    if (  myCombo  === '0'){
+    //     alert('Please select Machine ');
+    //     return false;
+    //   }
+
+
+      var product = document.getElementById("productId").value;
+      //alert('hwhwhhw'+ product );
+
+      var jobcard = document.getElementById("jobcard").value;
+      //alert('IOOOBCARD'+ jobcard );
+
+
+      if (product > 1 && jobcard > 1) {
+
+        alert("You can only search based on either the jobacard id OR by selecting the product ");
+        location.reload();
+                
+            } else {
+
+            }
+
+      
+
+
+      $.ajax({
+        //alert('Jax' );
+        url: "{{ route('searchproduction') }}",
+        type: 'post',
+        data: {_token:CSRF_TOKEN,product:product,jobcard:jobcard},
+        dataType: 'json',
+        success: function(response){
+          
+
+          //alert(JSON.stringify(response));
+          //var jsonResponse = [{"id": 291}];
+          var idValue = response[0].id;
+          var unit = response[0].unitPackId;
+          //alert(idValue);
+          document.getElementById("prod").value = idValue ;
+          document.getElementById("prod1").value = idValue ;
+          document.getElementById("unit").value = unit ;
+          document.getElementById("unit1").value = unit ;
+         
+          var cell = document.getElementById('tableToToggle');
+          cell.style.display = 'table';
+
+         
+      
+   
+  
+
+        }
+
+
+        });
+
+     
+
+        
+
+
+}
+</script>
+<body>
+<div>
+
+</div>
+<div class=".container mt-2">
+<div class="row">
+<div class="col-lg-12 margin-tb">
+<div class="pull-left mb-2">
+
+</div>
+
+</div>
+</div>
+@if(session('status'))
+<div class="alert alert-success mb-1 mt-1">
+{{ session('status') }}
+</div>
+@endif
+
+
+<br>
+
+<script>
+
+   function changestate(button) {
+   
+    var id = button.getAttribute("data-value");
+   //alert('chnge'+id);
+    
+    $.ajax({
+      
+        url: "{{ route('changestate') }}",
+        type: 'post',
+        data: {_token: CSRF_TOKEN, id:id },
+        dataType: 'json',
+        success: function(response){
+
+        // alert('yoyoy');
+
+          var row = button.parentNode.parentNode;
+         
+
+
+         row.parentNode.removeChild(row);
+  
+
+        }
+
+
+        });
+  }
+
+//   function changestate(button) {
+   
+//     var row = button.parentNode.parentNode;
+
+
+//      row.parentNode.removeChild(row);
+// }
+
+</script>
+
+<div class=".container mt-2">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header text-center">
+           <h3>
+            <strong>Production Details</strong></h3>
+        </div>
+        <div class="card-body">
+          <table >
+            <tbody>
+       
+  
+      <td width="450" id="machine">
+
+ 
+        <select class="custom-select mr-sm-2" id="processId"  name="processId" hidden>
+          <option selected>Choose...</option>
+          @foreach($processtypes as $processtype)
+          <option value="{{ $processtype->id }}"   >{{ $processtype->name }} </option>
+          @endforeach
+        </select>
+    
+        
+        
+
+        <div class="input-group mb-3">
+  <div class="input-group-prepend">
+  <span class="input-group-text" id="basic-addon1"> <strong>Machine</strong></span>
+  </div>
+  <select class="custom-select mr-sm-2"  id="machineryId" name="machineryId"  class="form-control form-control-sm">
+            <option value="0" selected>Choose...</option>
+             @foreach($machinetypes as $machinetype)
+            <option value="{{ $machinetype->id }}"  >{{ $machinetype->name }} </option>
+           @endforeach
+          </select>
+</div>
+          </td>
+
+          <td width="350" id="shift">
+
+     
+
+          <div class="input-group mb-3">
+  <div class="input-group-prepend">
+  <span class="input-group-text" id="basic-addon1"> <strong>Shift</strong></span>
+  </div>
+  <select class="custom-select mr-sm-2" id="shiftId" name="shiftId"  class="form-control form-control-sm" >
+                <option selected>Choose...</option>
+                @foreach($shifttypes as $shifttype)
+                <option value="{{ $shifttype->id }}"  >{{ $shifttype->name }} </option>
+                @endforeach
+              </select>
+</div>
+       
+
+
+          
+      
+            <select class="custom-select mr-sm-2"  id="employeeId" name="employeeId" hidden>
+              <option selected>Choose...</option>
+              @foreach($employees as $employee)
+               <option value="{{ $employee->id }}"  >{{ $employee->name }} </option>
+               @endforeach
+            </select>
+
+
+
+        
+
+
+        
+            
+             
+          
+
+<!--           
+  <div class="form-row">
+    <div class="form-group col-md-6">
+    <strong class="mr-sm-2" for="inlineFormCustomSelect">Packer</strong>
+     
+      <input type="text" class="form-control" id="inputEmail4" placeholder="Other Employee" >
+    </div>
+  </div> -->
+
+
+
+
+  </td>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+
+
+<tr>
+<td width="350">  <button type="button" id="disappear-button" onclick="myFunction()" class="btn btn-success">Add </button>
+
+</tr>
+      
+
+</tr>
+
+              
+              <!-- Add more rows as needed -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header text-center">
+        <form action="{{ route('productionperemployees.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        <h3>
+            <strong>Product / Job Card </strong></h3>
+        </div>
+        <div class="card-body">
+          <table >
+            <tbody>
+              <tr>
+
+
+           
+<td id="jobcardId" >
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1" ><strong>Job Card</strong></span>
+  </div>
+  <input type="text" name="jobcard"  id="jobcard" class="form-control" onchange="search()">
+</div>
+</td>
+    <tr>
+    <td  style="width: 150px;" id="product">
+       <select   name="productId" id="productId" class="js-example-basic-single "  onchange="search()">
+      <option value="0" disabled selected hidden class="centered">---- Search by Product ----</option>
+      @foreach($products as $product)
+      <option value="{{ $product->id }}" >{{ $product->name }}</option>
+      @endforeach
+      </select></td>
+    </tr>
+    </td>
+   
+      <td class="hidden-td" ></td>
+      <td class="colored-cell"></td>
+    </tr>
+            
+             
+
+             
+            
+              <!-- Add more rows as needed -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<table class="table table-striped"  >
+  <!-- <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First</th>
+      <th scope="col">Last</th>
+      <th scope="col">Handle</th>
+    </tr>
+  </thead> -->
+  <tbody>
+
+    
+
+<input type="text" name="productionId"  value="{{$id}}" class="form-control form-control-sm" id="productionId" hidden>
+    </tr>
+    <tr>
+     
+
+
+    <table id="tableToToggle" style="display: none;" class="table table-striped table-dark centered" >
+    <tr>
+
+
+      
+
+
+
+      <td >
+       
+
+      <div class="input-group mb-3">
+  <div class="input-group-prepend">
+  <span class="input-group-text" id="basic-addon1"> <strong>Product</strong></span>
+  </div>
+  <select   name="" id="prod" class="form-control " >
+     
+      @foreach($porducts as $porduct)
+      <option value="{{ $porduct->id }}" disabled>{{ $porduct->name }}</option>
+      @endforeach
+      </select>
+</div>
+
+      
+    </td>
+
+    
+
+      <td width="200px">
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+  <span class="input-group-text" id="basic-addon1"> <strong>Pack</strong></span>
+  </div>
+  <select  name="unit"  id="unit1" class="form-control " disabled >
+
+@foreach($unittypes as $unittype)
+<option value="{{ $unittype->id }}"    >{{ $unittype->name }}</option>
+
+@endforeach
+</select>
+</div>
+
+</td>
+      <td  ><div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1" id="myInput" placeholder="Quantity" ><strong>Quantity</strong></span>
+  </div>
+
+  <input type="hidden" name="productId"  id="prod1" class="form-control">
+
+  <input type="hidden" name="unit"  id="unit" class="form-control">
+  <input type="text" name="qnt"  id="qnt" class="form-control">
+ 
+
+  <script>
+     function reload() {
+    location.reload(true);
+};
+  </script>
+
+</div></td>
+      <td  ><button type="submit"  onclick="Function()" class="btn btn-success">ADD production</button></td>
+    </tr>
+
+ </form>
+ </table>
+  </tbody>
+
+  <br>               
+
+
+<br>
+
+
+
+</table>
+
+<div class="col-md-6">
+      <div class="card">
+        <div class="card-header text-center">
+        <h3>
+            <strong>Work Space </strong></h3>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <tbody>
+              <tr>
+              
+              <th  scope="col"> Product</th>
+              <th  scope="col"> PACK</th>
+              <th  scope="col"> Quantity</th>
+              <th  scope="col"> Action</th>
+            
+            
+              </tr>
+
+              @php
+
+              use Carbon\Carbon;
+
+              $value = auth()->user()->id;
+
+              $currentDate = Carbon::now()->toDateString();
+
+              $production = \App\Models\Production::where('userId', $value)
+                                                   ->whereDate('created_at', $currentDate)
+                                                   ->pluck('id');
+
+            $productionitems = \App\Models\Productionitem::whereIn('productionId', $production)
+                                                     ->where('stateId','<>' ,134)
+                                                      ->orderBy('id','desc')->paginate(100);
+                                                      //return view('productionitems.index', $data);
+
+                $workspaces = \App\Models\Workspace::where('userId', $value)
+                                                    ->whereDate('created_at', $currentDate)
+                                                    ->get();
+                                          
+            @endphp
+              <tr>
+
+              @foreach ($productionitems as $productionitem)
+              @php $tmpProduct =  $porducts[$productionitem->productId]; @endphp
+              @php $tmpUnittype = $unittypes[$productionitem->unitId]; @endphp
+       
+
+              
+                <td>{{ $tmpProduct->name  }}</td>
+               
+                <td>{{ $tmpUnittype->name }}</td>
+                <td>{{ $productionitem->qnt }}</td>
+
+                
+                @foreach ($workspaces as $workspace)
+
+
+                @php
+                
+                $state = $workspace->state;
+                $productionId = $workspace->productionId;
+
+                @endphp
+
+                @if ($state == 1)
+                    <td><button class="btn btn-outline-danger" onclick="changestate(this)" data-value="{{$productionitem->id}}" data-state="{{$state}}">Delete</button></td> 
+                @else
+                    <td><button class="btn btn-outline-danger" onclick="changestate(this)" data-value="{{$productionitem->id}}" data-state="{{$state}}" disabled>Delete</button></td> 
+                @endif
+                @endforeach
+               
+              
+          
+            
+              </tr>
+              @endforeach
+              <!-- Add more rows as needed -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type='text/javascript'>
+var CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content');
+
+    
+    function complete(){
+
+
+      var answer = window.confirm("Do you want to complete production?");
+
+            if (answer) {
+            
+            } else {
+
+              return false;
+            
+            }
+
+      // alert('Jax' );
+      var productionId = document.getElementById("productionId").value;
+    
+      $.ajax({
+        //alert('Jax' );
+        url: "{{ route('complete') }}",
+        type: 'post',
+        data: {_token:CSRF_TOKEN,productionId :productionId},
+        dataType: 'json',
+        success: function(response){
+      
+          var deleteButtons = document.getElementById("myButton");
+          button.disabled = true;
+
+        
+         
+
+       
+         
+        }
+
+
+        });
+
+     
+
+        
+
+
+}
+</script>
+<br>
+<button type="button" class="btn btn-lg btn-primary" id="complete" onclick="complete()">Complete</button>
+</body>
+</html>

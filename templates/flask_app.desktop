@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Production
+Comment=Run Flask Application
+Exec=lxterminal -e "bash -c 'cd ~/Production && export FLASK_APP=app.py && export FLASK_ENV=development && flask run --host=0.0.0.0 && xdg-open http://localhost:5000'"
+Icon=utilities-terminal
+Terminal=true
+Type=Application
+Categories=Application
+

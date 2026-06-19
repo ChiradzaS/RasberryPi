@@ -1,0 +1,124 @@
+<head>
+    <title>Si jQuery Barcode Generator</title>
+    <head>
+    
+    <style>
+    #barcodeTarget,  #canvasTarget {
+    margin-top: 20px;
+    }
+
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Removes the scrollbar */
+  }
+  
+
+</style> 
+        
+    <link href="{{url_for('static', filename='style.css')}}" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script type="text/javascript" src="{{url_for('static', filename='jquery-barcode.js')}}"></script>
+    <script type="text/javascript" src="{{url_for('static', filename='jquery-barcode.min.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+    <script type="text/javascript">
+        
+        function generateNow() {
+     var text = document.getElementById("barcodetext").value;
+     if(!text){
+        alert('Please Enter Text');
+     }else{ 
+        JsBarcode("#barcode", text, {
+          width: 3
+        });
+     }
+  }
+          
+
+          function generateBarcode(){
+            //var value = $("#barcodeValue").val();
+            var value = "name : stanley ";
+            //var btype = $('select[name="btype"]').val();
+            var btype = "code39";
+            //var renderer = $('select[name="renderer"]').val();
+            var renderer = "css";
+
+            var settings = {
+              output:renderer,
+              bgColor: '#FFFFFF',
+              color: '#000000',
+              barWidth: '20',
+              barHeight: '80',
+              moduleSize: '5',
+              posX: '10',
+              posY: '20',
+              addQuietZone: '1'
+            };
+            
+            if (renderer == 'canvas'){
+              clearCanvas();
+              $("#barcodeTarget").hide();
+              $("#canvasTarget").show().barcode(value, btype, settings);
+            } else {
+              $("#canvasTarget").hide();
+              $("#barcodeTarget").html("").show().barcode(value, btype, settings);
+            }
+            window.print();
+          }
+              
+          function showConfig1D(){
+            $('.config .barcode1D').show();
+            $('.config .barcode2D').hide();
+          }
+          
+          function showConfig2D(){
+            $('.config .barcode1D').hide();
+            $('.config .barcode2D').show();
+          }
+          
+          function clearCanvas(){
+            var canvas = $('#canvasTarget').get(0);
+            var ctx = canvas.getContext('2d');
+            ctx.lineWidth = 1;
+            ctx.lineCap = 'butt';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle  = '#000000';
+            ctx.clearRect (0, 0, canvas.width, canvas.height);
+            ctx.strokeRect (0, 0, canvas.width, canvas.height);
+          }
+          
+          $(function(){
+            $('input[name=btype]').click(function(){
+              if ($(this).attr('id') == 'datamatrix') showConfig2D(); else showConfig1D();
+            });
+            $('input[name=renderer]').click(function(){
+              if ($(this).attr('id') == 'canvas') $('#miscCanvas').show(); else $('#miscCanvas').hide();
+            });
+            //generateBarcode();
+          });
+      
+        </script>
+    
+    </head>
+    <body>
+    <div align="center">
+        
+      
+        <p style="font-size: 26px">Fill The Code</p>
+        <p><input type = "text" id="barcodeValue" /></p>
+        
+            <div>
+                <input type="button" onclick="generateBarcode();" value="Generate the barcode" class="btnAction">
+            </div>
+           <div id="barcodeTarget" class="barcodeTarget"></div>
+           <canvas id="canvasTarget" width="550" height="100" style="border:1px solid #000000;"></canvas>
+           <label>Enter Text: </label>
+           
+           <input type="text" class="form-control" id="barcodetext" placeholder="Type Here..."><br>
+           <button class="btn btn-info" type="button" onclick="generateNow();" id="generate-now">Generate</button>
+           <svg id="barcode"></svg>
+    </div>
+    </body>
+    </html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type=text/javascript src="{{
+  url_for('static', filename='jquery.js') }}"></script>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" >
+<link href="{{url_for('static', filename='style.css')}}" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script type="text/javascript" src="{{url_for('static', filename='jquery-barcode.js')}}"></script>
+<script type="text/javascript" src="{{url_for('static', filename='jquery-barcode.min.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-cfDMHlW/T8mD8Heij9LzX3c7d2lJ6cPb0uU1uCteDzUZQtkQGq3J9DiSXyyJ70e0ofcZbOMXnQ5qRY5lJjknwg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden; /* Removes the scrollbar */
+    }
+    
+
+  </style> 
+<div class="container mt-2">
+    <div class="row">
+    <div class="col-lg-12 margin-tb">
+    <div class="pull-left mb-2">
+    <style>
+
+input {
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adjust shadow values as needed */
+    }
+
+    input {
+    width: 300px;
+}
+
+.submit-btn {
+    width: 150px; /* Adjust the width as needed */
+    /* Other styles */
+}
+            .button-container {
+        display: flex;
+        justify-content: space-between; /* Adjust as needed */
+    }
+        /* Center the form on the page */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Style for login inputs */
+        .input-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px; /* Reduce space between input fields */
+        }
+
+        .input-container label {
+            margin-right: 10px; /* Add space between label and input */
+            width: 120px; /* Set width of label */
+        }
+
+        .input-container input, 
+        .input-container select {
+            flex: 1; /* Take remaining space */
+            padding: 10px; /* Add padding */
+            border: 1px solid #ccc; /* Add border */
+            border-radius: 5px; /* Add border radius */
+        }
+
+        /* Style for submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Style for select elements */
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Style for highlighting missing input */
+        .error {
+            border: 2px solid red;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            var inputs = document.getElementsByTagName('input');
+            var selects = document.getElementsByTagName('select');
+            var isValid = true;
+
+            // Reset borders
+            for (var i = 0; i < inputs.length; i++) {
+                inputs[i].classList.remove('error');
+            }
+            for (var i = 0; i < selects.length; i++) {
+                selects[i].classList.remove('error');
+            }
+
+            // Validate inputs
+            for (var i = 0; i < inputs.length; i++) {
+                if (inputs[i].value === '') {
+                    inputs[i].classList.add('error');
+                    isValid = false;
+                }
+            }
+
+            // Validate selects
+            for (var i = 0; i < selects.length; i++) {
+                if (selects[i].value === '0') {
+                    selects[i].classList.add('error');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                
+                alert('Please fill out all fields.');
+            }
+
+            return isValid;
+        }
+    </script>
+</head>
+<body>
+
+
+
+
+    <div class="container">
+        
+ 
+
+        <form action="http://localhost:5000/updatesettings" method="post" id="myForm" onsubmit="return validateForm();">
+
+            
+        
+
+            <div class="input-container">
+              
+                 
+        
+      
+                <label for="username">Admin:</label>
+                <input type="text" name="admin" value="{{username}}" id="admin">
+            </div>
+
+            <div class="input-container">
+                <label for="packer">Domain url:</label>
+                <input type="packer" name="url" value="{{url}}" id="url">
+            </div>
+            <div class="input-container">
+                <label for="packer">Scale Port:</label>
+                <input type="packer" name="scaleport" value="{{usb_port}}" id="scaleport">
+            </div>
+            <div class="input-container">
+                <label for="packer">Terminal :</label>
+                <input type="packer" name="operatingsys" value="{{os}}" id="operatingsys"  >
+            </div>
+            <div class="input-container">
+                <label for="broker_ip">MQTT BROKER IP :</label>
+                <input type="broker_ip" name="broker_ip" value="{{broker_ip}}" id="broker_ip"  >
+            </div>
+
+            <div class="input-container">
+                <label for="packer">Rasberrypi Ip:</label>
+                <input type="packer" name="ipaddress" value="{{ip_address}}" id="ipaddress" readonly>
+            </div>
+                      <div class="input-container">
+                <label for="packer">Local Server IPV4:</label>
+                <input type="packer" name="ip" value="{{ip}}" id="ip" readonly>
+            </div>
+
+
+            <div class="input-container">
+                <label for="packer">Protocol Running:</label>
+                <input type="packer" name="protocol" value="{{protocol}}" id="protocol" readonly>
+            </div>
+
+                        <div class="input-container">
+                <label for="packer">Server Name</label>
+                <input type="packer" name="server" value="{{server}}" id="server" >
+            </div>
+            
+                           <div class="input-container">
+                <label for="packer">Process:</label>
+             
+                
+                <select id="process" name="process">
+                    <option value="" {{ 'selected' if process is none }}>--select process--</option>
+                    <option value="machineBagTop"    {{ 'selected' if process == 'machineBagTop' }}>Bagging Top</option>
+                    <option value="machineBagBottom" {{ 'selected' if process == 'machineBagBottom' }}>Bagging Down</option>
+                    <option value="machineExTop"     {{ 'selected' if process == 'machineExTop' }}>Extruding Top</option>
+                    <option value="machineExBottom"  {{ 'selected' if process == 'machineExBottom' }}>Extruding Down</option>
+                </select>
+                
+            </div>
+            
+
+    
+
+            <div class="button-container">
+               
+                <input type="submit" value="Update Settings" id="myButton" width="16px" class="submit-btn big">
+                
+            </div>
+ 
+        </form>
+    </div>
+    
+    
+        <script>
+        
+        
+
+                function refreshPage() {
+                  
+                  window.location.reload();
+                  
+                }
+
+    
+      
+      window.onload = function() {
+      
+      
+       
+        setIpvaddress();
+    
+        var funct = setInterval(savesettings, 15000); 
+        
+        
+      };
+      
+       function setIpvaddress(){
+       
+    
+        var url = document.getElementById('url').value;
+        var ip = document.getElementById('ip').value;
+        
+        var originallink = url;
+        
+        var newipaddress = ip;
+        
+        var updatedLink = originallink.replace(/\/\[^\/]+/,`//${newipaddress}`);
+        
+        document.getElementById('url').value = updatedLink;
+        
+   
+       
+       }
+       
+       function savesettings(){
+       
+       var form = document.getElementById('myForm');
+       
+       form.submit();
+       
+       }
+       
+
+
+    </script>
+</body>
+</html>

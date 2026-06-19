@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+
+ 
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" >
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.19.0/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}" >
+<link href="{{ url_for('static', filename='bootstrap/bootstrap/all.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/bootstrap/select2.min.css') }}" rel="stylesheet">
+<script src="{{ url_for('static', filename='bootstrap/min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/jquery-3.6.4.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/JsBarcode.all.min.js') }}"></script>
+
+
+<div class="container mt-2">
+    <div class="row">
+    <div class="col-lg-12 margin-tb">
+    <div class="pull-left mb-2">
+
+      
+ <style>
+
+
+
+    </style>   
+
+<script type="text/javascript">
+    
+    function generateNow() {
+ var text = document.getElementById("barcodetext").value;
+ if(!text){
+    alert('Please Enter Text');
+ }else{ 
+    JsBarcode("#barcode", text, {
+      width: 3
+    });
+ }
+}
+      
+
+      function generateBarcode(){
+        //var value = $("#barcodeValue").val();
+        var value = "22222";
+        //var btype = $('select[name="btype"]').val();
+        var btype = "code39";
+        //var renderer = $('select[name="renderer"]').val();
+        var renderer = "css";
+
+        var settings = {
+          output:renderer,
+          bgColor: '#FFFFFF',
+          color: '#000000',
+          barWidth: '4',
+          barHeight: '80',
+          moduleSize: '5',
+          posX: '10',
+          posY: '20',
+          addQuietZone: '1'
+        };
+        
+        if (renderer == 'canvas'){
+          clearCanvas();
+          $("#barcodeTarget").hide();
+          $("#canvasTarget").show().barcode(value, btype, settings);
+        } else {
+          $("#canvasTarget").hide();
+          $("#barcodeTarget").html("").show().barcode(value, btype, settings);
+        }
+        window.print();
+      }
+          
+      function showConfig1D(){
+        $('.config .barcode1D').show();
+        $('.config .barcode2D').hide();
+      }
+      
+      function showConfig2D(){
+        $('.config .barcode1D').hide();
+        $('.config .barcode2D').show();
+      }
+      
+      function clearCanvas(){
+ 
+        var canvas = $('#canvasTarget').get(0);
+        var ctx = canvas.getContext('2d');
+        ctx.lineWidth = 1;
+        ctx.lineCap = 'butt';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle  = '#000000';
+        ctx.clearRect (0, 0, canvas.width, canvas.height);
+        ctx.strokeRect (0, 0, canvas.width, canvas.height);
+      }
+      
+      $(function(){
+        $('input[name=btype]').click(function(){
+          if ($(this).attr('id') == 'datamatrix') showConfig2D(); else showConfig1D();
+        });
+        $('input[name=renderer]').click(function(){
+          if ($(this).attr('id') == 'canvas') $('#miscCanvas').show(); else $('#miscCanvas').hide();
+        });
+        //generateBarcode();
+      });
+  
+    </script>
+<style>
+    /* body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    } */
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden; /* Removes the scrollbar */
+      }
+
+      @media print{
+
+        .no-print {
+
+          display:none;
+
+        }
+      }
+      
+
+    .container {
+        display: flex;
+        height: 100vh;
+    }
+
+    .left-div {
+        width: 800px;
+        background-color: #f0f0f0;
+  
+        margin-right: 10px; 
+        margin-left: -170px;
+        background-color: white; 
+        padding-left: 110px;
+  
+       
+    }
+    
+    
+
+
+    .right-divs {
+      width: 3000px;
+        background-color: #f0f0f0;
+  
+        margin-left: 10px; 
+        margin-right: -170px;
+        height: 1400px; 
+        background-color: white; 
+        
+       
+    }
+
+    .right-div {
+      width: 800px;
+        background-color: #f0f0f0;
+  
+        margin-left: 10px; 
+        margin-right: -170px;
+        /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+        background-color: white; 
+        padding-left: 30px;
+    }
+
+    .td {
+    padding: 5px; /* Adjust padding as needed */
+    margin: 0; /* Remove any margins */
+    font-size: 2px; /* Adjust font size as needed */
+}
+
+
+@media print {
+    body * {
+        display: none; /* Hide all elements */
+    }
+    canvas {
+  display: block;
+  margin: auto;
+  text-align: left;
+  visibility: visible; 
+}
+}
+
+
+
+
+
+
+.list-group  {
+    height: 150px; /* Adjust the height as needed */
+    overflow-y: hidden;  
+    font-size: 120px;
+    border: none;
+    list-style: none; /* Remove default list item borders for unordered lists */
+  padding: 0;
+}
+
+
+
+
+</style>
+
+<script type=text/javascript>
+
+
+function addItem(){
+
+      var productWeight = document.getElementById("weight").value ;
+      var max = Number('{{ jobcard['product'][0]['maxWeightPerProduct'] }}');
+      var min = Number('{{ jobcard['product'][0]['minWeightPerProduct'] }}');
+      var lableState = Number('{{ jobcard['product'][0]['lableId'] }}');
+      
+      //alert(lableState);
+      
+        
+        
+       if(productWeight > max ){
+      
+      
+      
+      var state = 'OverWieght';
+  
+      
+      
+              
+              Swal.fire({
+
+              title: 'Bale Over Weight',
+              icon: 'error',
+              confirmButtonText: 'OK',
+              
+              timer:100,
+              position: 'top',
+
+              }).then(() => {
+              
+              return;
+              
+                
+                
+                  
+              });
+              
+              
+              if(lableState != 1 ){
+              
+              
+            
+              return;
+              
+              
+              }else{
+      
+      
+                  var  state = '185';
+                  
+                  
+                  };
+
+
+
+
+            
+      
+      
+      
+      
+      }else if(productWeight < min){
+                    
+              Swal.fire({
+
+              title: 'Bale Under Weight',
+              icon: 'error',
+              showConfirmButton: true, 
+              timer:100,
+              position: 'top',
+
+              }).then(() => {
+              
+              
+            
+              
+              
+            
+              
+                
+                
+                  
+              });
+              
+              
+              
+                            
+              if(lableState != 1 ){
+              
+              
+             
+              
+              
+              }else{
+      
+      
+                  var  state = '186';
+                  
+                  
+                  };
+          
+      
+      
+      
+      }else{
+      
+      
+      var  state = '187';
+      
+      
+      };
+      
+      
+      
+        var qnt = 1;  
+        var job =  document.getElementById("jobCardId").value;
+        var prod =  document.getElementById("productionId").value;
+        var process = document.getElementById("processId").value;
+        var machine = document.getElementById("MachineryId").value;
+        var product = document.getElementById("productId").value;
+        var employee = document.getElementById("employeeId").value;
+        var shift = document.getElementById("shiftId").value;
+        var unit = document.getElementById("unitId").value;
+        var weight = document.getElementById("weight").value;
+        var weightState = state;  
+        var wpProduct = document.getElementById("wpProduct").value    ;
+        var productWeight = document.getElementById("weight").value ;
+        var max = Number('{{ jobcard['product'][0]['maxWeightPerProduct'] }}');
+        var min = Number('{{ jobcard['product'][0]['minWeightPerProduct'] }}');
+        
+        
+        
+
+      
+        var data = {
+
+                    "jobCardId": job ,
+                    "productionId": prod, 
+                    "wpProduct": wpProduct,
+                    "weightState":weightState,
+                    "processId": process,
+                    "MachineryId": machine,
+                    "employeeId": employee ,
+                    "shiftId": shift,
+                    "weight": weight,
+                    "productId": product ,
+                    "unitId": unit ,
+                    "quantity": qnt ,
+
+         }
+         
+         
+         
+ 
+         
+                 $.ajax({
+            type: 'POST',
+            contentType: 'application/json',
+            url: '/productionitem',
+            dataType : 'json',
+            data : JSON.stringify(data),
+            success : (data) => {         
+              var bale = 1;
+              var packet = data.packetstickers;
+              var barcode = 1234567890
+              
+      
+              printbaleSticker(bale,packet,barcode);
+
+            
+              
+            },
+            error : (data) => {
+            
+          
+            
+            
+              Swal.fire({
+              title: 'Production failed!',
+              text: 'An error occurred while adding production. Please try again.',
+              icon: 'error',
+             
+              timer:1000,
+              position: 'top',
+          });
+          
+          
+          
+
+             window.location.reload();
+
+        
+          
+          
+          
+            }
+          
+        });
+
+
+
+
+
+
+
+}
+
+$(document).ready(function() {
+
+    $('#submitButtn').click(function() {
+    
+  
+
+    var balesChecked = $('#bales').is(':checked') ? 1 : 0;
+    var packetsChecked = $('#packets').is(':checked') ? 1 : 0;
+
+    if (packetsChecked === 1) {
+      
+        event.preventDefault(); // Prevent default behavior, like form submission or link click
+        
+        // Call another function here
+        packet();
+
+        }else{
+        
+        
+      var productWeight = document.getElementById("weight").value ;
+      var max = Number('{{ jobcard['product'][0]['maxWeightPerProduct'] }}');
+      var min = Number('{{ jobcard['product'][0]['minWeightPerProduct'] }}');
+      var lableState = Number('{{ jobcard['product'][0]['lableId'] }}');
+      
+      //alert(lableState);
+      
+        
+        
+       if(productWeight > max ){
+      
+      
+      
+      var state = 'OverWieght';
+  
+      
+      
+              
+              //Swal.fire({
+
+              // title: 'Bale Over Weight',
+              // icon: 'error',
+              // confirmButtonText: 'OK',
+              
+              // timer:1000,
+              // position: 'top',
+
+              // }).then(() => {
+              
+              // return;
+              
+                
+                
+                  
+             // });
+              
+              
+              if(lableState != 1 ){
+              
+              
+            
+              return;
+              
+              
+              }else{
+      
+      
+                  var  state = '185';
+                  
+                  
+                  };
+
+
+
+
+            
+      
+      
+      
+      
+      }else if(productWeight < min){
+                    
+              Swal.fire({
+
+              title: 'Bale Under Weight',
+              icon: 'error',
+              showConfirmButton: true, 
+              timer:1000,
+              position: 'top',
+
+              }).then(() => {
+              
+              
+            
+              
+              
+            
+              
+                
+                
+                  
+              });
+              
+              
+              
+                            
+              if(lableState != 1 ){
+              
+              
+             
+              
+              
+              }else{
+      
+      
+                  var  state = '186';
+                  
+                  
+                  };
+          
+      
+      
+      
+      }else{
+      
+      
+      var  state = '187';
+      
+      
+      };
+      
+
+
+        var qnt = document.getElementById("quantity").value;  
+        var job =  document.getElementById("jobCardId").value;
+        var prod =  document.getElementById("productionId").value;
+        var process = document.getElementById("processId").value;
+        var machine = document.getElementById("MachineryId").value;
+        var product = document.getElementById("productId").value;
+        var employee = document.getElementById("employeeId").value;
+        var shift = document.getElementById("shiftId").value;
+        var unit = document.getElementById("unitId").value;
+        var weight = document.getElementById("weight").value;
+        var weightState = state;  
+        var wpProduct = document.getElementById("wpProduct").value    ;
+        var productWeight = document.getElementById("weight").value ;
+        var max = Number('{{ jobcard['product'][0]['maxWeightPerProduct'] }}');
+        var min = Number('{{ jobcard['product'][0]['minWeightPerProduct'] }}');
+        
+        
+        
+
+
+
+
+
+     
+
+
+      
+    
+        var data = {
+
+                    "jobCardId": job ,
+                    "productionId": prod, 
+                    "wpProduct": wpProduct,
+                    "weightState":weightState,
+                    "processId": process,
+                    "MachineryId": machine,
+                    "employeeId": employee ,
+                    "shiftId": shift,
+                    "weight": weight,
+                    "productId": product ,
+                    "unitId": unit ,
+                    "quantity": qnt ,
+         
+
+         }
+
+     
+          //document.getElementById('submitButton').style.display = 'none';
+         
+
+        $.ajax({
+            type: 'POST',
+            contentType: 'application/json',
+            url: '/productionitem',
+            dataType : 'json',
+            data : JSON.stringify(data),
+            success : (data) => {         
+              var bale = 1;
+              var packet = data.packetstickers;
+              var barcode = 1234567890
+              
+              
+              // window.location.reload();
+              printbaleSticker(bale,packet,barcode);
+
+            
+              
+              
+
+
+
+
+            },
+            error : (data) => {
+            
+          
+            
+            
+              Swal.fire({
+              title: 'Production failed!',
+              text: 'An error occurred while adding production. Please try again.',
+              icon: 'error',
+             
+              timer:1000,
+              position: 'top',
+          });
+          
+          
+          
+
+             window.location.reload();
+
+        
+          
+          
+          
+            }
+          
+        });
+    }});
+    
+});
+
+
+
+
+        function startscale(){
+    
+    
+    
+        
+
+        showButton();
+    
+        myscaleFunction();
+        myscalerefresh();
+        setupInactivityTimeout()
+        
+       
+        
+        
+        var funct = setInterval(myscaleFunction, 0)
+        var funct = setInterval(  myscalerefresh, 6000)
+        
+        setTimeout(() => {
+        
+        clearInterval(funct);
+        //alert('interval stopped');
+        
+        
+        stopscale();
+        
+        },7200);
+    
+    
+    
+    }
+    
+    
+    
+    function showButton(){
+    
+    $('#submitButton').show();
+    $('#submitButto').hide();
+    $('#quantity').hide();
+    
+    }
+    
+    
+    
+    
+    function stopscale(){
+    
+    
+  
+
+            $.ajax({
+            type: 'POST',
+            contentType: 'application/json',
+            url: '/closeSerialPort',
+            dataType : 'json',
+    
+            success : (data) => {
+            
+            //alert('hotoyoooyooooyooyoooo'+data);
+            
+            
+            
+            }
+            });
+    
+    
+    }
+
+
+
+    
+   function  packet(){ 
+
+            
+    var paperWidth = 400;
+    var paperHeight = 400;
+    var lineHeight = 20;                   inputsToHide.forEach(function(input) {
+                            input.style.display = "none";
+                        });
+    var btype = "code39";
+    var renderer = "css";
+
+
+
+  
+        var canvas = document.createElement('canvas');
+        canvas.width = paperWidth;
+        canvas.height = paperHeight;
+
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = 'black';
+        ctx.font = 'bold 15px Arial';
+
+        
+         
+      const jobcardProductName = '{{ jobcard.product.0.name }}';
+      const packaging = ' {{unittype}} ';
+      const packer = '{{ username }} {{ packer }}';
+      const material = '{{ materialtype }}';
+      const shift = '{{ shift }}';
+      const jobId = '{{ jobcard['jobcarditems'][0]['id'] }}';
+   
+
+
+
+   
+       
+      var currentTime = new Date();
+      var day = currentTime.getDate();
+      var month = currentTime.getMonth() + 1;
+      var year = currentTime.getFullYear();
+      var dateString = day + "/" + month + "/"  +year      
+  
+
+
+  var barcode = 1122334455 ;
+
+
+      JsBarcode(canvas, barcode, {
+      format: btype,
+          displayValue: false,
+          width: 1.1,
+          height: 70,
+          text: "",
+          fontOptions: "bold",
+          textAlign: "center"
+
+
+      });
+
+
+
+        var printWindow = window.open('', 'Print Window');
+        printWindow.focus();
+        window.focus(); 
+          
+       var product = document.createElement('h4');
+      product.innerHTML = '<b>' + jobcardProductName +  '</b>';
+      
+       var package = document.createElement('h6');
+      package.innerHTML =  packaging ;
+      
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date=>'+ dateString +'   Packer=>'+ packer + '   Shift=>'+ shift  + '   Job=>'+ jobId  +  '</b>';
+      
+
+   
+      printWindow.document.body.appendChild(product);
+      printWindow.document.body.appendChild(package);
+      printWindow.document.body.appendChild(date);
+    
+  //printWindow.document.body.appendChild(canvas);
+  
+
+  
+   printWindow.print();
+
+
+ printWindow.document.body.innerHTML = ''; 
+ printWindow.close(); 
+
+
+
+   }
+
+
+
+$(document).ready(function() {
+    $('#complete').click(function() {
+
+
+        var prod = $('#productionId').val();
+        var data = {
+             
+                    "productionId": prod, 
+
+         }
+
+         const jsonString = JSON.stringify(data);
+               //alert(jsonString);
+
+        $.ajax({
+            type: 'POST',
+            contentType: 'application/json',
+            url: '/complete',
+            dataType : 'json',
+            data : JSON.stringify(data),
+            success : (data) => {
+            
+              Swal.fire({
+              title: 'Production Completed !',
+              text: 'An error occurred while adding production. Please try again.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+              showConfirmButton: true,
+              position: 'top',
+              
+                  })
+              
+            },
+            error : (data) => {
+                console.log(data)
+            }
+        });
+    });
+});
+
+
+
+
+
+function myscalerefresh() {
+
+$.ajax({
+  type: 'GET', 
+  contentType: 'application/json', 
+  url: '/scale?refresh=refresh',
+  dataType: 'json',
+  success: (data) => {
+    if (data !== null) {
+        var dataAsString = JSON.stringify(data);
+        
+        
+
+        
+
+        var myList = document.querySelector(".list-group.form-control");
+
+        var listItem = document.createElement("li");
+        listItem.classList.add("list-group-item");
+        listItem.textContent = dataAsString;
+        document.getElementById("quantity").value = listItem.textContent;
+
+        // Insert the new item at the beginning of the list
+        var firstItem = myList.firstChild;
+        if (firstItem) {
+            myList.insertBefore(listItem, firstItem);
+        } else {
+            myList.appendChild(listItem);
+        }
+    }
+}
+
+});
+
+
+}
+
+
+
+
+function myscaleFunction() {
+
+
+
+
+$.ajax({
+  type: 'GET', 
+  contentType: 'application/json', 
+  url: '/scale',
+  dataType: 'json',
+  success: (data) => {
+   
+        
+        var dataAsString = JSON.stringify(data);
+        document.getElementById("weight").value=dataAsString;
+   
+        var myList = document.querySelector(".list-group.form-control");
+
+        var listItem = document.createElement("li");
+        listItem.classList.add("list-group-item");
+        listItem.textContent = dataAsString;
+
+        // Insert the new item at the beginning of the list
+        var firstItem = myList.firstChild;
+        showAndClearList();
+
+       
+
+        if (firstItem) {
+            myList.insertBefore(listItem, firstItem);
+            
+        } else {
+            myList.appendChild(listItem);
+           
+        }
+        
+
+        
+      
+    
+}
+
+
+
+
+});
+
+
+}
+
+
+function printbaleSticker(bale, packet,barcode) {
+
+   var balesChecked = $('#bales').is(':checked') ? 1 : 0;
+   var packetsChecked = $('#packets').is(':checked') ? 1 : 0;
+
+   
+
+   if (balesChecked == 1 && bale > 0) {
+    
+       var paperWidth = 500;
+       var paperHeight = 500;
+       var lineHeight = 20; 
+       var value = "2222765342345";
+       var btype = "code39";
+       var renderer = "css";
+
+
+
+     
+           var canvas = document.createElement('canvas');
+           canvas.width = paperWidth;
+           canvas.height = paperHeight;
+
+           var ctx = canvas.getContext('2d');
+
+           ctx.fillStyle = 'white';
+           ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+           ctx.fillStyle = 'black';
+           ctx.font = 'bold 15px Arial';
+
+           
+      const jobcardProductName = '{{ jobcard.product.0.name }}';
+      const packaging = '{{ unitpack }} {{unittype}} ';
+      const packer = '{{ username }} {{ packer }}';
+      const material = '{{ materialtype }}';
+      const shift = '{{ shift }}';
+      const jobId = '{{ jobcard['jobcarditems'][0]['id'] }}';
+   
+
+
+      
+      var currentTime = new Date();
+      var day = currentTime.getDate();
+      var month = currentTime.getMonth() + 1;
+      var year = currentTime.getFullYear();
+      var dateString = day + "/" + month + "/"  +year
+  
+      var productWeight = document.getElementById("weight").value ;
+      
+      var max = Number('{{ jobcard['product'][0]['maxWeightPerProduct'] }}');
+      var min = Number('{{ jobcard['product'][0]['minWeightPerProduct'] }}');
+      
+      var state='';
+      
+      
+    
+   
+ 
+JsBarcode(canvas, barcode, {
+         format: btype,
+        displayValue: false,
+        width: 1.1,
+        height: 30,
+        text: "",
+        textAlign: "center",
+        fontSize: 8
+   
+  
+});
+
+
+
+
+
+var printWindow = window.open('', 'Print Window');
+printWindow.focus();
+window.focus(); 
+     
+      var product = document.createElement('h6');
+      product.innerHTML = '<b>' + jobcardProductName +  ' -- '+ packaging   + '</b>';
+      
+
+      
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date--'+ dateString +'   Packer--'+ packer + '   Shift--'+ shift  + '   Job--'+ jobId  + '</b>';
+      
+      
+      var dat = document.createElement('h6');
+      dat.innerHTML = '<b>' + '<strong>  Max </strong>' + {{ jobcard['product'][0]['maxWeightPerProduct'] }} +''+ '<strong>  Min  </strong>' + {{ jobcard['product'][0]['minWeightPerProduct'] }}             +'       ' + state + '</b>';
+     
+      
+      
+      
+       
+      
+       
+     
+
+          
+
+   
+      printWindow.document.body.appendChild(product);
+     
+      printWindow.document.body.appendChild(date);
+      
+      //printWindow.document.body.appendChild(dat);
+      
+    
+    
+
+      printWindow.document.body.appendChild(canvas);
+    
+      
+
+     
+      printWindow.print();
+
+   
+    printWindow.document.body.innerHTML = ''; 
+    printWindow.close();
+    
+    document.getElementById(submitButton).focus();
+    
+    
+
+
+   
+
+       
+   }
+
+
+
+
+function  printPacketStickers(){
+
+    alert('hoyoooo');
+    var paperWidth = 300;
+    var paperHeight = 400;
+    var lineHeight = 20; // Height between lines
+    var btype = "code39";
+    var renderer = "css";
+
+
+
+  
+        var canvas = document.createElement('canvas');
+        canvas.width = paperWidth;
+        canvas.height = paperHeight;
+
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = 'black';
+        ctx.font = 'bold 15px Arial';
+
+           
+      const jobcardProductName = '{{ jobcard.product.0.name }}';
+      const packaging = '{{ unitpack }} {{unittype}} ';
+      const packer = '{{ username }}';
+      const material = '{{ materialtype }}';
+      const shift = '{{ shift }}';
+      const jobId = '{{ jobcard['jobcarditems'][0]['id'] }}';
+   
+
+
+      
+      var currentTime = new Date();
+      var day = currentTime.getDate();
+      var month = currentTime.getMonth() + 1;
+      var year = currentTime.getFullYear();
+      var dateString = day + "/" + month + "/"  +year  
+
+
+ var barcode = 1122334455 ;
+
+
+JsBarcode(canvas, barcode, {
+ format: btype,
+     displayValue: true,
+     width: 1,
+     height: 70,
+     text: "",
+     fontOptions: "bold",
+     textAlign: "center"
+
+
+});
+
+
+
+var printWindow = window.open('', 'Print Window');
+printWindow.focus();
+window.focus(); 
+  
+      var product = document.createElement('h4');
+      product.innerHTML = '<b>' + jobcardProductName +  '</b>';
+      
+      var package = document.createElement('h6');
+      package.innerHTML =  packaging ;
+      
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date=>'+ dateString +'   Packer=>'+ packer + '   Shift=>'+ shift  + '   Job=>'+ jobId  +  '</b>';
+     
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date=>'+ dateString +'   Packer=>'+ packer + '   Shift=>'+ shift  + '   Job=>'+ jobId  +  '</b>';
+      
+       
+
+    
+    
+      printWindow.document.body.appendChild(product);
+      printWindow.document.body.appendChild(package);
+      printWindow.document.body.appendChild(date);
+      printWindow.document.body.appendChild(canvas);
+    
+
+  
+   printWindow.print();
+   
+   
+
+
+ printWindow.document.body.innerHTML = ''; 
+ 
+ printWindow.close(); 
+
+
+
+}
+
+
+
+
+
+  }
+  
+  
+
+
+
+        let inactivityTimeout;
+        const inactivityDuration = 60 * 1000; // 14 seconds in milliseconds
+
+        // Function to reload the page
+        function reloadPage() {
+            // Increment the reload count in localStorage
+            let reloadCount = parseInt(localStorage.getItem('reloadCount') || '0', 10);
+            reloadCount += 1;
+            localStorage.setItem('reloadCount', reloadCount);
+
+            // If this is the third reload, show an alert
+            if (reloadCount === 3) {
+            
+               document.getElementById("closepage").click();  
+                
+               document.getElementById('myForm').submit();
+                // Reset the reload count after the alert
+                localStorage.setItem('reloadCount', '0');
+            }
+
+            // Reload the page
+            openAndClose();
+            window.location.reload();
+            //document.getElementById("closepage").click();
+
+            // Update the time display
+            const timeSpan = document.getElementById('time');
+            if (timeSpan) {
+                timeSpan.textContent = new Date().toLocaleTimeString();
+            }
+        }
+
+        // Function to set up the inactivity timeout
+        function setupInactivityTimeout() {
+            clearTimeout(inactivityTimeout); // Clear any existing timeout
+            inactivityTimeout = setTimeout(reloadPage, inactivityDuration);
+        }
+
+        // Attach the mousemove event to the document
+        document.addEventListener('mousemove', setupInactivityTimeout);
+
+        // Initialize the timeout on page load
+        setupInactivityTimeout();
+        
+        
+        
+        
+        
+
+function fetchUrl() {
+
+            $.ajax({
+                type: 'POST', // Change to 'GET' if that's more appropriate for your use case
+                contentType: 'application/json',
+                url: '/fetchUrl',
+                dataType: 'json',
+                success: (response) => {
+                    const employeeId = $('#employeeId').val(); // Get the value of employeeId from the hidden input
+
+                    // Use the base URL from the response
+                    const baseUrl = response.url; // e.g., http://192.168.1.115/LaravelCRUD/
+                    const endpoint = 'login'; // Hard-coded endpoint
+
+                    // Construct the full URL with employeeId as a query parameter
+                    const extraString = `?employeeId=${encodeURIComponent(employeeId)}`;
+                    const updatedUrl = `${baseUrl}${endpoint}${extraString}`;
+
+                    // Update the link in your HTML
+                    $('#url').attr('href', updatedUrl);
+                },
+                error: (data) => {
+                
+                    console.error("Error fetching URL:", data);
+                    
+                }
+            });
+            
+        }
+
+</script>
+
+
+</head>
+<body>
+
+
+
+
+    <div class="container">
+        <div class="left-div">
+        
+        
+     
+          
+            <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th colspan="7" style="text-align: center;background-color: #949494;" > Job Card : {{process}}</th>
+                  </tr>
+                  <tr>
+                    <th style="background-color: #d3d3d3;"  scope="col">#</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Bagtype</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Material</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Quantity</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Outstanding</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Pack</th>
+                    <th style="background-color: #d3d3d3;"  scope="col">Colour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ jobcard['jobcarditems'][0]['id'] }}</td>
+                    <td>{{ bagtype }}</td>
+                    <td>{{ materialtype}}</td>
+                    <td>{{ jobcard['jobcarditems'][0]['outstanding']}}</td>
+                    <td id="qntTd"
+                    {% set qnt = jobcard['jobcarditems'][0]['qnt']|int %}
+                    {% set outstanding = jobcard['jobcarditems'][0]['outstanding']|int %}
+                    {% if qnt <= 0 %}
+                        style="background-color: #FFB6C1"
+                    {% elif qnt < outstanding %}
+                        style="background-color: #c1ffa8;"
+                    {% endif %}
+                >
+                    {{ jobcard['jobcarditems'][0]['qnt'] }}
+                </td>
+                    <td>{{ unittype}}</td>
+                    <td>{{ colour}}</td>
+                  </tr>
+                  <br>
+                </tbody>
+              </table>
+
+              <script>
+                const qntInput = document.getElementById('qntTd');
+
+                      qntInput.addEventListener('change', function() {
+                        const newQnt = this.value;
+
+                      });
+
+              </script>
+
+              <table class="table table-bordered">
+                <tbody>
+
+                  <tr>
+                    <th style="background-color: #d3d3d3;">Customer</th>
+                    
+                    <td colspan="2">{{client}}</td>
+                  </tr>
+                  <tr>
+                    <th style="background-color: #d3d3d3;">Product</th>
+                    <td colspan="2">{{ jobcard['product'][0]['name'] }}</td>
+
+                  </tr>
+
+
+
+                
+                </tbody>
+              </table>
+
+
+              {% if process == "Extruding" %}
+              <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th colspan="4" style="text-align: center;background-color: #d3d3d3;">Roll Weight</th>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #d3d3d3;" >Roll Weight</td>
+                        <td>{{ jobcard['jobcarditems'][0]['qnt']}} kg</td>
+
+                    </tr>
+
+                  </table>
+{% else %}
+    <table class="table table-bordered">
+        <tbody>
+            <tr>
+                <th colspan="4" style="text-align: center;background-color: #949494;">Packaging Weights</th>
+            </tr>
+            <tr>
+                <td style="background-color: #d3d3d3;">min weight</td>
+               
+                <td style="background-color: #d3d3d3;">max weight</td>
+                <td style="background-color: #d3d3d3;">pack</td>
+            </tr>
+
+            <tr>
+                <td>{{ jobcard['product'][0]['minWeightPerProduct'] }} (kg)</td>
+                         
+           
+           
+           
+           
+           
+           
+           
+           <td>{{ jobcard['product'][0]['maxWeightPerProduct'] }} (kg)</td>
+                <td>{{ unitpack }}</td>
+            </tr>
+        </tbody>
+    </table>
+{% endif %}
+
+<!-- {% if jobcard['product'][0]['gussetWidth']  %}
+
+<table class="table table-bordered">
+  <tbody>
+      <tr>
+          <th colspan="4" style="text-align: center;">Gusset</th>
+      </tr>
+      <tr>
+        <th>Width</th>
+        <th>Gusset</th>
+        <th>Total Width</th>
+    </tr>
+
+    <tr>
+      <td>{{ jobcard['product'][0]['product_Width'] }}mm</td>
+      <td>{{ jobcard['product'][0]['gussetWidth'] }}mm</td>
+      <td>{{ jobcard['product'][0]['gussetWidth'] + jobcard['product'][0]['gussetWidth'] }}mm</td>
+  </tr>
+
+      
+  </table>
+
+
+{% endif %} -->
+
+
+
+
+<button type="button" class="btn btn-success fw-bold px-3 py-2 fs-6 shadow-lg rounded-pill"  id="closepage" onclick="openAndClose();">Close Production</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <!-- <a id="url" href="#" target="_blank">Verify Your Production</a> -->
+
+  <script>
+    function openAndClose() {
+        // Redirect the topmost window to the login page
+        window.top.location.href = "/login"; // Replace with your actual login page path
+    }
+    </script>
+    
+
+<br>
+
+
+
+
+        </div>
+        <!-- <div class="right-divs">
+            <div class="right-div">
+              <h3>Prodution History</h3>
+                <table class="table table-striped">
+                  <tr>
+                    <th>Product</th>
+                    <th>Unit</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+
+                </table>
+            </div> -->
+
+     
+        
+                        <div class="right-div">
+              <div class="col-sm-10">  
+                <br>
+                <div class="input-group mb-3"  id="submitButton"  >
+                    <!-- <ul class="list-group form-control">
+                        <li class="list-group-item"></li>
+                       
+                      
+                      </ul> -->
+                  <br>
+                  
+                  
+                  <style>
+                  
+                  .list-group-item {
+                  
+                  height:2000px; }
+                  
+                  </style>
+
+ 
+
+
+    
+                <div class="input-group-append">
+                <form action="/process_form_production" method="post">
+                  
+
+                  <button 
+                  class="btn btn-success fw-bold px-5 py-4 fs-4 shadow-lg rounded-pill" 
+                  type="submit" 
+                  id="submitButton" 
+                  onclick="disableButtonTemporarily()"
+                  autofocus>
+                  <i class="fa fa-plus-square" aria-hidden="true"></i>&nbsp; Add Product & Print Lable
+              </button>
+
+              &nbsp; &nbsp;
+
+              <label for="printCount" class="form-label fw-bold text-success">
+                <i class="fa fa-copy me-1"></i>Print Count
+            </label> <input type="number" style="width:70px"                               
+            id="stickers" 
+            name="stickers" 
+            value="1" 
+            min="1" 
+            max="100"
+            required >
+
+
+
+
+            
+
+              
+              <script>
+                  // Listen for Enter key and click the button
+                  document.addEventListener("keydown", function(event) {
+                      if (event.key === "Enter") {
+                          event.preventDefault(); // Prevent form default submission if needed
+                          document.getElementById("submitButton").click();
+                      }
+                  });
+              </script>
+                  
+
+                </div>
+                </div>
+            <div class="right-div">
+              <div class="col-sm-10">  
+                <br>
+
+                <style>
+
+
+
+                </style>
+                <div class="input-group mb-3">
+                  <input type="hidden" class="form-control" id="quantity"  name="quantity"  placeholder="Recipient's username" aria-label="Quantity" aria-describedby="basic-addon2"  min="1">
+                  
+                  
+
+ 
+
+   
+                  
+    
+                  <div class="input-group-append">
+                    
+                
+
+                </div>
+                </div>
+
+    <input type="hidden" class="form-control" id="max"                name="max"               value="{{ jobcard['product'][0]['maxWeightPerProduct'] }}">
+    <input type="hidden" class="form-control" id="minW"               name="minW"              value="{{ jobcard['product'][0]['minWeightPerProduct'] }}">
+    <input type="hidden" class="form-control" id="unitPackTypeName"   name="unitPackTypeName"  value="{{ unitpack }}">
+    <input type="hidden" class="form-control" id="customerTypeName"   name="customerTypeName"  value="{{ client }}">
+    <input type="hidden" class="form-control" id="productTypeName"    name="productTypeName"   value="{{ jobcard['product'][0]['name'] }}">
+    <input type="hidden" class="form-control" id="colourTypeName"     name="colourTypeName"    value="{{ colour }}">
+    <input type="hidden" class="form-control" id="materialTypeName"   name="materialTypeName"  value="{{ materialtype }}">
+    <input type="hidden" class="form-control" id="bagTypeName"        name="bagTypeName"       value="{{ bagtype }}">
+    <input type="hidden" class="form-control" id="wpProduct"          name="wpProduct"         value="{{ jobcard['wpProduct'] }}">
+    <input type="hidden" class="form-control" id="jobCardId"          name="jobCardId"         value="{{ jobcard['jobcarditems'][0]['id'] }}">
+    <input type="hidden" class="form-control" id="productionId"       name="productionId"      value="{{ data }}">
+    <input type="hidden" class="form-control" id="processId"          name="processId"         value="{{ processId }}">
+    <input type="hidden" class="form-control" id="MachineryId"        name="MachineryId"       value="22">
+    <input type="hidden" class="form-control" id="productId"          name="productId"         value="{{ jobcard['product'][0]['id'] }}">
+    <input type="hidden" class="form-control" id="lable_text"         name="lable_text"         value="{{ jobcard['product'][0]['lable_text'] }}">
+    <input type="hidden" class="form-control" id="employeeId"         name="employeeId"        value="{{ user }}">
+    <input type="hidden" class="form-control" id="shiftId"            name="shiftId"           value="31">
+    <input type="hidden" class="form-control" id="unitId"             name="unitId"            value="{{ jobcard['product'][0]['unitPackId'] }}">
+    <input type="hidden" class="form-control" id="packer"             name="packer"            value="{{ packer }}">
+    <input type="hidden" class="form-control" id="username"           name="username"          value="{{ username }}">
+    <input type="hidden" class="form-control" id="lableMicron"        name="lableMicron"       value="{{ jobcard['product'][0]['lableMicron'] }}">
+    <input type="hidden" class="form-control" id="lableWeight"        name="lableWeight"       value="{{ jobcard['product'][0]['lableWeight'] }}">
+    <input type="hidden" class="form-control" id="lableDate"          name="lableDate"         value="{{ jobcard['product'][0]['lableDate'] }}">
+    <input type="hidden" class="form-control" id="shift"              name="shift"             value="{{ shift }}">
+    <input type="hidden" class="form-control" id="unitN"              name="unitN"             value="{{ unittype }}">
+    <input type="hidden" class="form-control"   id="rollId"         name="rollId"            value="{{ rollId }}">
+    
+    
+</form>
+                  
+                  
+                  
+            </div>
+
+<br>
+              
+             <div class="col-sm-10" >
+             
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                
+                
+                <script>
+                
+                
+     
+                
+                
+               </script>
+              
+
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="serialNo" name="option" checked>
+                  <label class="form-check-label" for="serialNo">SerialNo</label>
+              </div>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="barcodeId" name="option">
+                  <label class="form-check-label" for="barcode">Barcode</label>
+              </div>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="bales" name="bales" checked>
+                <label class="form-check-label" for="bales">Bales</label>
+            </div>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="packets" name="packets">
+                <label class="form-check-label" for="packets">Packets</label>
+            </div>
+            
+            <script>
+            document.getElementById('bales').addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('packets').checked = false;
+                   
+                }
+            });
+            
+            document.getElementById('packets').addEventListener('change', function() {
+                if (this.checked) {
+     
+
+    
+    var paperWidth = 300;
+    var paperHeight = 400;
+    var lineHeight = 20; // Height between lines
+    var btype = "code39";
+    var renderer = "css";
+
+
+
+  
+        var canvas = document.createElement('canvas');
+        canvas.width = paperWidth;
+        canvas.height = paperHeight;
+
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = 'black';
+        ctx.font = 'bold 15px Arial';
+
+           
+        let jobcardProductName = '{{ jobcard.product.0.name }}';
+
+            const specialValue = document.getElementById("lable_text")?.value;
+
+            if (specialValue && specialValue !== 'None') {
+                jobcardProductName = specialValue;
+            }
+
+
+
+      const packaging = '{{unittype}} ';
+      const packer = '{{ username }}';
+      const material = '{{ materialtype }}';
+      const shift = '{{ shift }}';
+      const jobId = '{{ jobcard['jobcarditems'][0]['id'] }}';
+   
+
+
+      
+      var currentTime = new Date();
+      var day = currentTime.getDate();
+      var month = currentTime.getMonth() + 1;
+      var year = currentTime.getFullYear();
+      var dateString = day + "/" + month + "/"  +year  
+
+
+ var barcode = dateString ;
+
+
+JsBarcode(canvas, barcode, {
+ format: btype,
+     displayValue: false,
+     width: 1,
+     height: 30,
+     text: "",
+     fontOptions: "bold",
+     textAlign: "center"
+
+
+});
+
+
+
+var printWindow = window.open('', 'Print Window');
+printWindow.focus();
+window.focus(); 
+  
+var product = document.createElement('h5');
+        product.innerHTML = specialValue && specialValue !== 'None'
+    ? `<b style="font-size:30px; text-transform:uppercase;">${jobcardProductName}</b>`
+    : `<b>${jobcardProductName.toUpperCase()}</b>`;
+      
+      var package = document.createElement('h5');
+      package.innerHTML =  packaging ;
+      
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date=>'+ dateString +'   Packer=>'+ packer + '   Shift=>'+ shift  + '   Job=>'+ jobId  +  '</b>';
+     
+      var date = document.createElement('h6');
+      date.innerHTML = '<b>' +'Date=>'+ dateString +'   Packer=>'+ packer + '   Shift=>'+ shift  + '   Job=>'+ jobId  +  '</b>';
+      
+       
+
+    
+    
+      printWindow.document.body.appendChild(product);
+      printWindow.document.body.appendChild(package);
+      printWindow.document.body.appendChild(date);
+       //printWindow.document.body.appendChild(canvas);
+      
+    
+
+  
+   printWindow.print();
+   
+   
+
+
+ printWindow.document.body.innerHTML = ''; 
+ 
+ printWindow.close(); 
+
+
+
+
+
+                   
+                }
+            });
+            </script>
+                
+              <br>
+              <br>
+
+      
+         <div class="col-sm-10" id="myDiv" style="display: none; border: 1px solid black; border-radius: 5px;"> 
+          
+          <div id="barcodeTarget" class="barcodeTarget"></div>
+          
+                   
+              <div >
+                <svg id="barcode"></svg>
+               
+            </div>
+              <p><strong> Product : {{ jobcard['product'][0]['name'] }}</strong></p> 
+              <p><strong> Packaging  :{{ unitpack }}   || {{ unittype }} </strong></p> 
+              <p><strong> Packer :  {{ username }} {{  packer }}  </strong></p> 
+              <p><strong> Job :  {{  jobcard['jobcarditems'][0]['id'] }} </strong></p> 
+              <input type="hidden" class="form-control form-control-sm"  id="barcodetext" ><br>
+              <input type="hidden" class="form-control form-control-sm"  id="date" ><br>
+              <div>
+
+               </div><br>
+
+             </div>
+
+              </div>
+
+
+
+            </div>
+
+            </div>
+
+        </div>
+ 
+    </div>
+
+  <script>
+
+function refreshPage() {
+
+  alert('hoyoo');
+  window.location.reload();
+  
+  
+}
+
+    
+      
+      window.onload = function() {
+      
+      $('#submitutton').hide();
+      //startscale();
+      fetchUrl();
+      document.getElementById(submitButton).focus();
+      
+      
+      //setInterval(refreshContent,0);
+      //setInterval(refreshPage(),0);
+      
+
+       
+      };
+      
+    </script>
+    
+    
+          
+    <script>
+    
+    function logout(){
+    
+    
+    
+      logoutbutton = document.getElementById('logout');
+      logoutbutton.click();
+     
+     
+    
+    };
+    
+
+    
+    </script>
+
+</body>
+</html>
+
+    
+
+

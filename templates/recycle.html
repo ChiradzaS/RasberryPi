@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+
+ 
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}" >
+<link href="{{ url_for('static', filename='bootstrap/bootstrap/all.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/bootstrap/select2.min.css') }}" rel="stylesheet">
+<script src="{{ url_for('static', filename='bootstrap/min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/jquery-3.6.4.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/select2.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/JsBarcode.all.min.js') }}"></script>
+
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" >
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.19.0/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+
+<style>
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Removes the scrollbar */
+  }
+  
+
+</style> 
+
+<div class="container mt-2">
+    <div class="row">
+    <div class="col-lg-12 margin-tb">
+    <div class="pull-left mb-2">
+
+<script type="text/javascript">
+    
+    function generateNow() {
+ var text = document.getElementById("barcodetext").value;
+ if(!text){
+    alert('Please Enter Text');
+ }else{ 
+    JsBarcode("#barcode", text, {
+      width: 3
+    });
+ }
+}
+      
+
+      function generateBarcode(){
+        //var value = $("#barcodeValue").val();
+        var value = "22222";
+        //var btype = $('select[name="btype"]').val();
+        var btype = "code39";
+        //var renderer = $('select[name="renderer"]').val();
+        var renderer = "css";
+
+        var settings = {
+          output:renderer,
+          bgColor: '#FFFFFF',
+          color: '#000000',
+          barWidth: '4',
+          barHeight: '80',
+          moduleSize: '5',
+          posX: '10',
+          posY: '20',
+          addQuietZone: '1'
+        };
+        
+        if (renderer == 'canvas'){
+          clearCanvas();
+          $("#barcodeTarget").hide();
+          $("#canvasTarget").show().barcode(value, btype, settings);
+        } else {
+          $("#canvasTarget").hide();
+          $("#barcodeTarget").html("").show().barcode(value, btype, settings);
+        }
+        window.print();
+      }
+          
+      function showConfig1D(){
+        $('.config .barcode1D').show();
+        $('.config .barcode2D').hide();
+      }
+      
+      function showConfig2D(){
+        $('.config .barcode1D').hide();
+        $('.config .barcode2D').show();
+      }
+      
+      function clearCanvas(){
+ 
+        var canvas = $('#canvasTarget').get(0);
+        var ctx = canvas.getContext('2d');
+        ctx.lineWidth = 1;
+        ctx.lineCap = 'butt';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle  = '#000000';
+        ctx.clearRect (0, 0, canvas.width, canvas.height);
+        ctx.strokeRect (0, 0, canvas.width, canvas.height);
+      }
+      
+      $(function(){
+        $('input[name=btype]').click(function(){
+          if ($(this).attr('id') == 'datamatrix') showConfig2D(); else showConfig1D();
+        });
+        $('input[name=renderer]').click(function(){
+          if ($(this).attr('id') == 'canvas') $('#miscCanvas').show(); else $('#miscCanvas').hide();
+        });
+        //generateBarcode();
+      });
+  
+    </script>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        display: flex;
+        height: 100vh;
+    }
+
+    .left-div {
+        width: 800px;
+        background-color: #f0f0f0;
+  
+        margin-right: 10px; 
+        margin-left: -170px;
+        background-color: white; 
+        padding-left: 110px;
+  
+       
+    }
+    
+    
+
+
+    .right-divs {
+      width: 3000px;
+        background-color: #f0f0f0;
+  
+        margin-left: 10px; 
+        margin-right: -170px;
+        height: 1400px; 
+        background-color: white; 
+        
+       
+    }
+
+    .right-div {
+      width: 800px;
+        background-color: #f0f0f0;
+  
+        margin-left: 10px; 
+        margin-right: -170px;
+        /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+        background-color: white; 
+        padding-left: 30px;
+    }
+
+    .td {
+    padding: 5px; /* Adjust padding as needed */
+    margin: 0; /* Remove any margins */
+    font-size: 2px; /* Adjust font size as needed */
+}
+
+
+@media print {
+    body * {
+        display: none; /* Hide all elements */
+    }
+    canvas {
+  display: block;
+  margin: auto;
+  text-align: left;
+  visibility: visible; 
+}
+}
+
+
+
+
+
+
+.list-group  {
+    height: 150px; /* Adjust the height as needed */
+    overflow-y: hidden;  
+    font-size: 120px;
+    border: none;
+    list-style: none; /* Remove default list item borders for unordered lists */
+  padding: 0;
+}
+
+
+
+
+</style>
+
+<script type=text/javascript>
+
+
+
+
+
+        function startscale(){
+    
+    
+    
+        
+
+     
+    
+        myscaleFunction();
+        myscalerefresh();
+      
+        
+  
+        
+         setInterval( myscaleFunction, 0)
+         setInterval(  myscalerefresh, 0)
+        
+ }
+    
+    
+
+    
+
+
+
+    
+  
+
+$(document).ready(function() {
+    $('#complete').click(function() {
+
+
+        var prod = $('#productionId').val();
+        var data = {
+             
+                    "productionId": prod, 
+
+         }
+
+         const jsonString = JSON.stringify(data);
+               //alert(jsonString);
+
+        $.ajax({
+            type: 'POST',
+            contentType: 'application/json',
+            url: '/complete',
+            dataType : 'json',
+            data : JSON.stringify(data),
+            success : (data) => {
+            
+              Swal.fire({
+              title: 'Production Completed !',
+              text: 'An error occurred while adding production. Please try again.',
+              icon: 'success',
+              confirmButtonText: 'OK',
+              showConfirmButton: true,
+              position: 'top',
+              
+                  })
+              
+            },
+            error : (data) => {
+                console.log(data)
+            }
+        });
+    });
+});
+
+
+
+
+
+function myscalerefresh() {
+
+
+$.ajax({
+  type: 'GET', 
+  contentType: 'application/json', 
+  url: '/scale?refresh=refresh',
+  dataType: 'json',
+  success: (data) => {
+    if (data !== null) {
+        var dataAsString = JSON.stringify(data);
+        
+        
+
+        
+
+        var myList = document.querySelector(".list-group.form-control");
+       
+
+        var listItem = document.createElement("li");
+        listItem.classList.add("list-group-item");
+        listItem.textContent = dataAsString;
+
+        // Insert the new item at the beginning of the list
+        var firstItem = myList.firstChild;
+        //alert(listItem.textContent);
+        document.getElementById("quantity").value = listItem.textContent;
+        document.getElementById("qnt").value = listItem.textContent;
+        if (firstItem) {
+            myList.insertBefore(listItem, firstItem);
+        } else {
+            myList.appendChild(listItem);
+        }
+    }
+}
+
+});
+
+
+}
+
+
+
+
+function myscaleFunction() {
+
+
+
+
+$.ajax({
+  type: 'GET', 
+  contentType: 'application/json', 
+  url: '/scale',
+  dataType: 'json',
+  success: (data) => {
+   
+        
+        var dataAsString = JSON.stringify(data);
+        document.getElementById("weight").value=dataAsString;
+   
+        var myList = document.querySelector(".list-group.form-control");
+
+        var listItem = document.createElement("li");
+        listItem.classList.add("list-group-item");
+        listItem.textContent = dataAsString;
+
+        // Insert the new item at the beginning of the list
+        var firstItem = myList.firstChild;
+        
+
+       
+
+        if (firstItem) {
+            myList.insertBefore(listItem, firstItem);
+            
+        } else {
+            myList.appendChild(listItem);
+           
+        }
+        
+
+        
+      
+    
+}
+
+
+
+
+});
+
+
+}
+
+
+
+
+</script>
+
+
+</head>
+<body>
+
+
+
+
+
+
+   
+
+  </script>
+
+
+<br>
+
+
+    <div class="container">
+        <div class="left-div">
+        
+        
+     
+          
+            <table class="table table-bordered">
+                   <h5 style="color:red">Please note make sure the scale is online if not please restart the computer!! </h5>
+        <form action="/recycleproduction" method="POST" autocomplete="off"> 
+
+                <tbody>
+                  <tr>
+                    <td>            <div class="form-group">
+                <label for="name">Operator:</label>
+                <input type="text" class="form-control" id="operator" name="operator" value="admin" required>
+            </div></td>
+   
+               
+                  
+                  </tr>
+                                     
+                
+                <input type="hidden" class="form-control" id="qnt" name="qnt" required>
+                <input type="hidden" class="form-control" id="saved_recycleId" value="{{saved_recycleId}}">
+           
+   
+               
+                  
+               
+                                    <tr>
+                    <td>  
+                <div class="form-group">
+                <label for="name">Machine:</label>
+                     <select id="machineId" name="machineId"  class="form-control">
+                    <option value="0" selected>Choose...</option>
+                    {% for machinetype in machines %}
+                    <option value="{{ machinetype['id'] }}">{{ machinetype['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            </td>
+   
+               
+                  
+                  </tr>
+                                    <tr>
+                    <td>             <div class="form-group">
+                <label for="shift">Shift:</label>
+                <select class="form-control" id="shiftId" name="shiftId" required>
+                    <option value="">Select a shift</option>
+                    <option value="31">Day</option>
+                    <option value="30">night</option>
+                    
+                </select>
+            </div></td>
+   
+               
+                  
+                  </tr>
+                                    <tr>
+                    <td>   
+                    
+                <div class="form-group">
+                
+                
+                <label for="material">Material:</label>
+                <select class="form-control" id="material" name="material" required>
+                    <option value="">Select a Material</option>
+                     <option value="74">Smokey</option>
+                     <option value="80">Black</option>
+                </select>
+                
+                
+            </div></td>
+   
+               
+                  
+                  </tr>
+                                    <tr>
+                    <td>            <div class="form-group">
+                           <button type="submit" class="btn btn-primary">Add Production</button>
+        </form>
+            </div></td>
+   
+               
+                  
+                  </tr>
+                  <br>
+                </tbody>
+
+
+        </div>
+        <!-- <div class="right-divs">
+            <div class="right-div">
+              <h3>Prodution History</h3>
+                <table class="table table-striped">
+                  <tr>
+                    <th>Product</th>
+                    <th>Unit</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+
+                </table>
+            </div> -->
+
+     
+        
+                        <div class="right-div">
+              <div class="col-sm-10">  
+                <br>
+                <div class="input-group mb-3"  id="submitButton"  >
+                    <ul class="list-group form-control">
+                        <li class="list-group-item"></li>
+                       
+                      
+                      </ul>
+                  <br>
+                  
+                  
+                  <style>
+                  
+                  .list-group-item {
+                  
+                  height:2000px; }
+                  
+                  </style>
+
+ 
+
+
+                  
+     
+                <div class="input-group-append">
+                
+                 <form action="/recycleproduction" method="get">
+
+                <button class="btn btn-outline-success" type="submit"   id="submitButton"  ><i class="fa fa-plus-square" aria-hidden="true"></i>&nbsp;Add Product</button>
+
+                </div>
+                </div>
+            <div class="right-div">
+              <div class="col-sm-10">  
+                <br>
+                <div class="input-group mb-3">
+                  <input type="hidden" class="form-control" id="quantity"  name="quantity"  placeholder="Recipient's username" aria-label="Quantity" aria-describedby="basic-addon2"  min="1">
+                  
+                  
+
+
+
+   
+                  
+    
+                  <div class="input-group-append">
+                    
+                
+
+                </div>
+                </div>
+                   
+                    
+
+</form>
+                  
+                  
+                  
+            </div>
+
+<br>
+              
+             <div class="col-sm-10" >
+             
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                
+         
+
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+         
+              <br>
+              <br>
+
+      
+         <div class="col-sm-10" id="myDiv" style="display: none; border: 1px solid black; border-radius: 5px;"> 
+          
+          <div id="barcodeTarget" class="barcodeTarget"></div>
+          
+                   
+              <div >
+                <svg id="barcode"></svg>
+               
+            </div>
+              <p><strong> Product : 7</strong></p> 
+              <p><strong> Packaging  :7  </strong></p> 
+              <p><strong> Packer :   y </strong></p> 
+              <p><strong> Job :  7 </strong></p> 
+              <input type="hidden" class="form-control form-control-sm"  id="barcodetext" ><br>
+              <input type="hidden" class="form-control form-control-sm"  id="date" ><br>
+              <div>
+
+               </div><br>
+
+             </div>
+
+              </div>
+
+
+
+            </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+     <a id="home-link" href="/">Go to Home</a>
+
+  <script>
+  
+
+      
+window.onload = function() {
+
+
+   
+    // Get the value of the input field
+    var savedRecycleId = document.getElementById('saved_recycleId').value;
+
+    // Check if the value is greater than 0
+    if (parseInt(savedRecycleId) > 0) {
+      // Display notification (can be a simple alert or custom message)
+      
+      
+                    Swal.fire({
+                    
+              title: 'Production added Successfully',
+              icon: 'success',
+              showConfirmButton: true, 
+              timer:1000,
+              position: 'top',
+              
+
+          });
+          
+          
+
+        }
+
+
+
+
+      
+
+
+    // Call the startscale function when the window loads
+    startscale();
+
+    // Set up intervals to call refreshContent and refreshPage every second
+    setInterval(refreshContent, 0);
+    setInterval(refreshPage, 0); // Corrected from refreshPage() to refreshPage
+    setInterval(myscalerefresh, 0);
+
+
+
+
+};
+
+    </script>
+    
+                 <script>
+            
+let inactivityTimeout;
+const inactivityDuration = 50 * 1000; // 30 seconds in milliseconds
+
+
+// Function to reload the page
+function reloadPage() {
+    //window.location.reload();
+    // Get the div and the span where we'll show the time
+//alert('as we reload');
+ document.getElementById('home-link').click();
+
+const timeSpan = document.getElementById('time');
+
+// Update the content of the span with the current time
+timeSpan.textContent = new Date().toLocaleTimeString();
+    
+}
+
+// Function to set up the inactivity timeout
+function setupInactivityTimeout() {
+    clearTimeout(inactivityTimeout); // Clear any existing timeout
+    inactivityTimeout = setTimeout(reloadPage, inactivityDuration);
+}
+
+// Attach the mousemove event to the document
+document.addEventListener('mousemove', setupInactivityTimeout);
+
+// Initialize the timeout on page load
+setupInactivityTimeout();
+
+
+
+
+ </script>
+
+
+</body>
+</html>
+
+    
+
+
+

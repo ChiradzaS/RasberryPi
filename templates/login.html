@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font=awesome.min.css" >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.19.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-cfDMHlW/T8mD8Heij9LzX3c7d2lJ6cPb0uU1uCteDzUZQtkQGq3J9DiSXyyJ70e0ofcZbOMXnQ5qRY5lJjknwg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<div class="container mt-2">
+    <div class="row">
+    <div class="col-lg-12 margin-tb">
+    <div class="pull-left mb-2">
+    
+    
+        <style>
+
+            html, body {
+              height: 100%;
+              margin: 0;
+              overflow: hidden; /* Removes the scrollbar */
+            }
+            
+      
+          </style> 
+<script>
+
+    function reboot(event) {
+        //event.preventDefault(); // Prevent form submission
+
+        if (confirm("Are you sure you want to reboot the Raspberry Pi?")) {
+            fetch('/reboot', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('response').textContent = data.message;
+            })
+            .catch(error => {
+                document.getElementById('response').textContent = "Error: " + error;
+            });
+        }
+    }
+
+</script>
+
+
+    <style>
+
+
+input {
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adjust shadow values as needed */
+    }
+     
+    button.btn-secondary {
+        margin: 10px; /* Adjust margin as needed */
+    }
+
+
+.submit-btn {
+    width: 150px; /* Adjust the width as needed */
+    /* Other styles */
+}
+            .button-container {
+        display: flex;
+        justify-content: space-between; /* Adjust as needed */
+    }
+        /* Center the form on the page */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Style for login inputs */
+        .input-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px; /* Reduce space between input fields */
+        }
+
+        .input-container label {
+            margin-right: 10px; /* Add space between label and input */
+            width: 120px; /* Set width of label */
+        }
+
+        .input-container input, 
+        .input-container select {
+            flex: 1; /* Take remaining space */
+            padding: 10px; /* Add padding */
+            border: 1px solid #ccc; /* Add border */
+            border-radius: 5px; /* Add border radius */
+        }
+
+        /* Style for submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Style for select elements */
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Style for highlighting missing input */
+        .error {
+            border: 2px solid red;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            var inputs = document.getElementsByTagName('input');
+            var selects = document.getElementsByTagName('select');
+            var isValid = true;
+
+            // Reset borders
+            for (var i = 0; i < inputs.length; i++) {
+                inputs[i].classList.remove('error');
+            }
+            for (var i = 0; i < selects.length; i++) {
+                selects[i].classList.remove('error');
+            }
+
+            // Validate inputs
+            for (var i = 0; i < inputs.length; i++) {
+                if (inputs[i].value === '') {
+                    inputs[i].classList.add('error');
+                    isValid = false;
+                }
+            }
+
+            // Validate selects
+            for (var i = 0; i < selects.length; i++) {
+                if (selects[i].value === '0') {
+                    selects[i].classList.add('error');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                
+                alert('Please fill out all fields.');
+            }
+
+            return isValid;
+        }
+    </script>
+</head>
+<body>
+    <br>
+     <br>
+         <br>
+
+         <div>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <!-- <li class="nav-item">
+                            <form action="http://localhost:5000/laravel" method="get" class="nav-item">
+                                <button type="submit"
+                                    style="padding-left: 45px; padding-right: 45px; margin-left: 10px;"
+                                    class="btn btn-outline-primary btn-lg">Laravel</button>
+                            </form>
+                        </li> -->
+                        <li class="nav-item">
+                            <form action="http://localhost:5000/settings" method="post" class="nav-item">
+                                <button type="submit"
+                                    class="btn btn-light btn-lg"
+                                    style="margin-left: 10px; padding: 10px 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); font-weight: 500; transition: background-color 0.3s ease;">
+                                    ⚙ Settings
+                                </button>
+                            </form>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        
+
+
+
+
+
+
+    <div class="container">
+    
+        
+
+
+        <form action="http://localhost:5000/login" method="post" onsubmit="return validateForm();">
+
+
+             <hr>
+             
+            <div class="input-container">
+            
+              <button type="button"  id="complete" onclick="history.go(0)" class="btn btn-success fw-bold px-3 py-2 fs-6 shadow-lg rounded-pill"  ><span>Refresh</span></button> 
+              &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;  <button onclick="reboot(event)"class="btn btn-danger fw-bold px-3 py-2 fs-6 shadow-lg rounded-pill"
+              type="button"  >Reboot </button>
+
+              <p id="response" style="margin-top:20px;"  ></p>
+          
+  
+            </div>
+<hr>
+            <div class="input-container">
+            
+                <label for="username" class="hi" >ID</label>
+                <input type="text" name="userId" id="userId"  class="hi" onblur="userDetails()" >
+            </div>
+
+
+            <script>
+
+                function userDetails(){
+
+
+                    var userId =    document.getElementById("userId").value ;
+                    
+                    if(!userId){
+                    
+                    //event.preventDefault();
+                    return;
+                    
+                    }
+
+                    var data = {
+
+                                    "userId": userId 
+
+
+                                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        contentType: 'application/json',
+                        url: '/userDetails',
+                        dataType : 'json',
+                        data : JSON.stringify(data),
+                        success : (data) => {
+
+
+                            //alert(JSON.stringify(data))
+                        
+                         
+                            
+                            if(data.error){
+                            
+                          
+                            
+                                Swal.fire({
+                                title: 'Invalid User Id',
+                                icon: 'error',
+                                confirmButtonText: 'OK',
+                                showConfirmButton: true, 
+                                position: 'top',
+
+                                })
+                                
+                                window.location.reload();
+                                
+                                
+                            
+                            }
+
+                          
+
+                            if (data.error !== null && data.other !== null )  {
+                            document.getElementById("username").value = data.name;
+                            document.getElementById("password").value = data.other;
+
+                            var inputsToToggle = document.querySelectorAll(".hide");
+
+                          
+                            inputsToToggle.forEach(function(input) {
+                                
+                                input.style.display = (input.style.display === "none") ? "block" : "none";
+                            });
+                            
+                        } else {
+                            
+                            Alert('User Id nof found in te system');
+                        }
+
+                        
+                            }
+
+                            });
+                   
+                }
+
+            </script>
+
+    
+            <div class="input-container">
+          
+                <input type="text" name="username"  class="hide-me" id="username">
+            </div>
+
+            <div class="input-container">
+               
+                <input type="text" name="password"  class="hide-me" id="password">
+            </div>
+            <div class="input-container">
+                <label for="packer"  class="hide" >Packer</label>
+                <input type="packer" name="packer"  onclick="clearInpu()" id="packer" value="None" class="hide">
+            </div>
+            <div class="input-container">
+            
+                <select id="processId" name="processId"  class="hide-me">
+                    <option value="" selected>Choose...</option>
+                    {% for processtype in processes %}
+                    <option value="{{ processtype['id'] }}">{{ processtype['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input-container">
+                <label for="machineId"  class="hide" >Machine</label>
+                <select id="machineId" name="machineId" class="hide" onchange="setjobcardinput()">
+                    <option value="0" selected>Choose...</option>
+                    {% for machinetype in machines %}
+                    <option value="{{ machinetype[1] }}">{{ machinetype[2] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input-container">
+          
+                <select id="shiftId" name="shiftId"  class="hide-me">
+                    <option value="0" selected>Choose...</option>
+                    {% for shifttype in shifts %}
+                    <option value="{{ shifttype['id'] }}">{{ shifttype['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <script>
+                function setjobcardinput(){
+                
+                
+                    var inputsToHide = document.querySelectorAll(".hide-me");
+
+                    var inputsTo = document.querySelectorAll(".hide");
+
+                    var inputs = document.querySelectorAll(".hid");
+                    
+                    var input = document.querySelectorAll(".hi");
+
+                        
+                        inputsToHide.forEach(function(input) {
+                            input.style.display = "none";
+                        });
+
+                                        
+                        inputsTo.forEach(function(input) {
+                            input.style.display = "none";
+                        });
+
+
+                                                 
+                        inputs.forEach(function(input) {
+                            input.style.display = "none";
+                        });
+                        
+                        input.forEach(function(input) {
+                            input.style.display = "none";
+                        });
+
+                    
+                    var inputsToToggle = document.querySelectorAll(".hid");
+
+                          
+                        inputsToToggle.forEach(function(input) {
+                            
+                            input.style.display = (input.style.display === "none") ? "block" : "none";
+                        });
+
+                          var inputField = document.getElementById('jobcardId');
+                          inputField.focus();
+                }
+            </script>
+   
+            <div class="input-container">
+                <label for="jobcardId"  class="hid" ><strong>Scan or Enter Jobcard</strongs></label>
+                <input type="text" name="jobcardId" onclick="clearInput()" id="jobcardId" class="hid">
+            </div>
+            
+            <script>
+
+            
+            
+            </script>
+   
+            <div class="button-container">
+               
+                <input type="submit" value="LOGIN"  width="16px" class="submit-btn big hid">
+                
+            </div>
+ 
+        </form>
+    </div>
+
+    <script>
+    
+    
+                
+            function clearInput(){
+            
+            
+            
+            document.getElementById('jobcardId').value ='';
+            
+            }
+            
+                       function clearInpu(){
+            
+            
+            
+            document.getElementById('packer').value ='';
+            
+            }
+
+
+
+
+
+        // Function to parse query string parameters
+        function getQueryParam(param) {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            return urlParams.get(param);
+        }
+        
+        // Function to handle error message
+        function handleErrorMessage() {
+          
+            const errorMsg = getQueryParam('error_msg');
+            if (errorMsg) {
+
+
+            Swal.fire({
+            title: 'Invalid Details',
+            icon: 'error',
+            confirmButtonText: 'OK',
+            showConfirmButton: true, 
+            position: 'top',
+
+            });
+
+            } 
+
+
+        }
+
+        function setShiftTime (){
+
+            var inputField = document.getElementById('userId');
+            inputField.focus();
+
+            var currentTime = new Date();
+            var currentHour = currentTime.getHours();
+
+            var inputsToHide = document.querySelectorAll(".hide-me");
+
+            var inputsTo = document.querySelectorAll(".hide");
+
+            var inputs = document.querySelectorAll(".hid");
+
+                
+                inputsToHide.forEach(function(input) {
+                    input.style.display = "none";
+                });
+
+                                
+                inputsTo.forEach(function(input) {
+                    input.style.display = "none";
+                });
+
+
+                                         
+                inputs.forEach(function(input) {
+                    input.style.display = "none";
+                });
+
+                document.getElementById("username").focus();
+
+            if (currentHour >= 6 && currentHour < 18) {
+            
+                document.getElementById("shiftId").value = "30";
+                document.getElementById("processId").value = "24";
+            } else {
+             
+                document.getElementById("shiftId").value = "31";
+                document.getElementById("processId").value = "24";
+            }
+
+          
+        }
+        
+        // Call the function when the page loads
+        window.onload = handleErrorMessage (), setShiftTime (), setupInactivityTimeout(); ;
+        
+     
+        
+        
+        
+        
+        
+            </script>
+            
+            
+             <script>
+            
+let inactivityTimeout;
+const inactivityDuration = 30000 * 1000; // 30 seconds in milliseconds
+
+
+// Function to reload the page
+function reloadPage() {
+    window.location.reload();
+    // Get the div and the span where we'll show the time
+//alert('as we reload');
+const timeSpan = document.getElementById('time');
+
+// Update the content of the span with the current time
+timeSpan.textContent = new Date().toLocaleTimeString();
+    
+}
+
+// Function to set up the inactivity timeout
+function setupInactivityTimeout() {
+    clearTimeout(inactivityTimeout); // Clear any existing timeout
+    inactivityTimeout = setTimeout(reloadPage, inactivityDuration);
+}
+
+// Attach the mousemove event to the document
+document.addEventListener('mousemove', setupInactivityTimeout);
+
+// Initialize the timeout on page load
+setupInactivityTimeout();
+
+
+
+
+ </script>
+            
+</body>
+</html>
